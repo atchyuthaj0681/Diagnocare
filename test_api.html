@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Healthcare APIs</title>
+</head>
+<body>
+    <h1>Healthcare API Tests</h1>
+    
+    <h2>Test Booking Form</h2>
+    <form id="testBookingForm">
+        <div>
+            <label>Full Name:</label>
+            <input type="text" id="fullName" value="John Doe" required>
+        </div>
+        <div>
+            <label>Email:</label>
+            <input type="email" id="email" value="john.doe@example.com" required>
+        </div>
+        <div>
+            <label>Phone:</label>
+            <input type="tel" id="phone" value="+91-9876543210" required>
+        </div>
+        <div>
+            <label>Test Name:</label>
+            <input type="text" id="testName" value="Blood Test" required>
+        </div>
+        <div>
+            <label>Test Category:</label>
+            <select id="testCategory" required>
+                <option value="PATHOLOGY">Pathology</option>
+                <option value="RADIOLOGY">Radiology</option>
+                <option value="CARDIOLOGY">Cardiology</option>
+            </select>
+        </div>
+        <div>
+            <label>Age:</label>
+            <input type="number" id="age" value="30" required>
+        </div>
+        <div>
+            <label>Gender:</label>
+            <select id="gender" required>
+                <option value="MALE">Male</option>
+                <option value="FEMALE">Female</option>
+                <option value="OTHER">Other</option>
+            </select>
+        </div>
+        <div>
+            <label>Test Price:</label>
+            <input type="number" id="testPrice" value="500" required>
+        </div>
+        <div>
+            <label>Total Amount:</label>
+            <input type="number" id="totalAmount" value="500" required>
+        </div>
+        <button type="submit">Book Test</button>
+    </form>
+
+    <h2>Contact Form</h2>
+    <form id="contactForm">
+        <div>
+            <label>Full Name:</label>
+            <input type="text" id="contactFullName" value="Jane Doe" required>
+        </div>
+        <div>
+            <label>Email:</label>
+            <input type="email" id="contactEmail" value="jane.doe@example.com" required>
+        </div>
+        <div>
+            <label>Phone:</label>
+            <input type="tel" id="contactPhone" value="+91-9876543211">
+        </div>
+        <div>
+            <label>Subject:</label>
+            <input type="text" id="subject" value="Inquiry about services" required>
+        </div>
+        <div>
+            <label>Message:</label>
+            <textarea id="message" required>I would like to know more about your services.</textarea>
+        </div>
+        <div>
+            <label>Priority:</label>
+            <select id="priority" required>
+                <option value="LOW">Low</option>
+                <option value="MEDIUM" selected>Medium</option>
+                <option value="HIGH">High</option>
+                <option value="URGENT">Urgent</option>
+            </select>
+        </div>
+        <button type="submit">Submit Contact</button>
+    </form>
+
+    <div id="results"></div>
+
+    <script>
+        const resultsDiv = document.getElementById('results');
+
+        document.getElementById('testBookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const testBookingData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                testName: document.getElementById('testName').value,
+                category: document.getElementById('testCategory').value,
+                patientAge: parseInt(document.getElementById('age').value),
+                patientGender: document.getElementById('gender').value,
+                testPrice: parseFloat(document.getElementById('testPrice').value),
+                totalAmount: parseFloat(document.getElementById('totalAmount').value),
+                collectionType: 'LAB_VISIT',
+                reportDeliveryMethod: 'EMAIL',
+                status: 'PENDING',
+                paymentStatus: 'PENDING'
+            };
+
+            try {
+                const response = await fetch('http://localhost:8080/api/test-bookings', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testBookingData)
+                });
+
+                const result = await response.text();
+                resultsDiv.innerHTML += `<h3>Test Booking Result:</h3><pre>${result}</pre>`;
+            } catch (error) {
+                resultsDiv.innerHTML += `<h3>Test Booking Error:</h3><pre>${error.message}</pre>`;
+            }
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const contactData = {
+                fullName: document.getElementById('contactFullName').value,
+                email: document.getElementById('contactEmail').value,
+                phone: document.getElementById('contactPhone').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value,
+                priority: document.getElementById('priority').value,
+                status: 'NEW'
+            };
+
+            try {
+                const response = await fetch('http://localhost:8080/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(contactData)
+                });
+
+                const result = await response.text();
+                resultsDiv.innerHTML += `<h3>Contact Submission Result:</h3><pre>${result}</pre>`;
+            } catch (error) {
+                resultsDiv.innerHTML += `<h3>Contact Submission Error:</h3><pre>${error.message}</pre>`;
+            }
+        });
+    </script>
+
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        form { margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; }
+        div { margin-bottom: 10px; }
+        label { display: inline-block; width: 120px; }
+        input, select, textarea { width: 300px; padding: 5px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        #results { margin-top: 20px; padding: 20px; background: #f8f9fa; }
+        pre { background: #e9ecef; padding: 10px; white-space: pre-wrap; }
+    </style>
+</body>
+</html>
