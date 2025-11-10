@@ -1,70 +1,157 @@
-# Getting Started with Create React App
+# Diagnocare - Healthcare Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Diagnocare is a full-stack healthcare management system with a Java Spring Boot backend and a React frontend.
+
+## Features
+
+- **Authentication & Authorization**: JWT-based authentication with role-based access control (Admin, Doctor, Patient, Diagnostic Center Admin)
+- **User Management**: Multi-role user registration, login, and profile management
+- **Doctor Management**: Doctor profiles with specialization, experience, availability scheduling
+- **Patient Management**: Comprehensive patient profiles with medical history and insurance information
+- **Appointment System**: Appointment booking, management, and status tracking
+- **Diagnostic Services**: Diagnostic center management, test catalog, and lab report generation
+- **Dashboard Analytics**: Role-specific dashboards with real-time statistics
+
+## Technology Stack
+
+- **Backend**: Java 17, Spring Boot 3.5.6, Spring Security, Spring Data JPA, Maven
+- **Frontend**: React 19.2.0, React Router, Bootstrap, Axios
+- **Authentication**: JWT (JSON Web Tokens)
+- **Database**: Configurable (H2, MySQL, PostgreSQL)
+
+## Prerequisites
+
+- Java 17 or higher
+- Maven 3.8+
+- Node.js 16+ and npm
+- Git
+
+## Quick Start Guide
+
+### 1. Clone and Setup
+
+```bash
+git clone <repository-url>
+cd Diagnocare-main
+```
+
+### 2. Backend Setup
+
+1. **Navigate to the project root**:
+   ```bash
+   cd Diagnocare-main
+   ```
+
+2. **Configure Database** (Optional):
+   Edit `src/main/resources/application.properties` to configure your database settings.
+
+3. **Start the Backend Server**:
+   ```bash
+   mvn spring-boot:run
+   ```
+   The backend API will be available at: `http://localhost:8080`
+
+### 3. Frontend Setup
+
+1. **Open a new terminal** and navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+
+2. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Start the Frontend Server**:
+   ```bash
+   npm start
+   ```
+   The frontend will be available at: `http://localhost:3000`
 
 ## Available Scripts
 
-In the project directory, you can run:
+### Backend (Maven)
+- `mvn spring-boot:run` - Start the development server
+- `mvn clean compile` - Compile the project
+- `mvn test` - Run tests
+- `mvn clean package` - Build for production
 
-### `npm start`
+### Frontend (npm)
+- `npm start` - Start development server
+- `npm test` - Run tests
+- `npm run build` - Build for production
+- `npm run eject` - Eject from Create React App (one-way operation)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Project Structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+Diagnocare-main/
+├── src/main/java/com/diagnocare/Healthcare/    # Backend source code
+│   ├── config/          # Security and configuration
+│   ├── controller/      # REST API controllers
+│   ├── dto/            # Data Transfer Objects
+│   ├── entity/         # JPA entities
+│   ├── repository/     # Data repositories
+│   └── service/        # Business logic
+├── src/main/resources/  # Configuration files
+├── frontend/           # React frontend
+│   ├── src/
+│   │   ├── components/ # Reusable components
+│   │   ├── pages/      # Page components
+│   │   └── services/   # API service calls
+│   └── public/         # Static assets
+└── pom.xml            # Maven configuration
+```
 
-### `npm test`
+## API Endpoints
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The backend provides REST APIs for:
+- Authentication (`/api/auth/*`)
+- User management (`/api/users/*`)
+- Doctor management (`/api/doctors/*`)
+- Patient management (`/api/patients/*`)
+- Appointments (`/api/appointments/*`)
+- Admin functions (`/api/admin/*`)
 
-### `npm run build`
+## Development Notes
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- The backend uses JWT for stateless authentication
+- Frontend communicates with backend via Axios HTTP client
+- CORS is configured for development (localhost:3000)
+- Database tables are auto-created via JPA
+- Role-based access control is implemented throughout the application
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Production Deployment
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. **Build the frontend**:
+   ```bash
+   cd frontend
+   npm run build
+   ```
 
-### `npm run eject`
+2. **Package the backend**:
+   ```bash
+   mvn clean package
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. **Run the JAR file**:
+   ```bash
+   java -jar target/Healthcare-0.0.1-SNAPSHOT.jar
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Troubleshooting
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- **Port conflicts**: Ensure ports 8080 (backend) and 3000 (frontend) are available
+- **Database issues**: Check your database configuration in `application.properties`
+- **CORS errors**: Verify the backend CORS configuration allows your frontend domain
+- **Build failures**: Ensure you have the correct Java and Node.js versions installed
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Contributing
 
-## Learn More
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
